@@ -1,0 +1,67 @@
+{
+  "name": "Polymarket Copy Cat Bot",
+  "description": "Automatically copy trades from a target Polymarket wallet",
+  "keywords": ["polymarket", "trading", "bot", "copy-trading", "crypto"],
+  "repository": "https://github.com/yourusername/polymarket-copy-cat-bot",
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "env": {
+    "PRIVATE_KEY": {
+      "description": "Your wallet private key for signing transactions (without 0x prefix)",
+      "required": true
+    },
+    "WALLET_ADDRESS": {
+      "description": "Your wallet address (the funder address that holds USDC)",
+      "required": true
+    },
+    "TARGET_WALLET_ADDRESS": {
+      "description": "The wallet address you want to copy trades from",
+      "required": true
+    },
+    "POSITION_SIZING_MODE": {
+      "description": "How to size positions: proportional, fixed, or percentage",
+      "value": "proportional"
+    },
+    "FIXED_TRADE_AMOUNT": {
+      "description": "Fixed USDC amount per trade (for fixed mode)",
+      "value": "10.0"
+    },
+    "TRADE_PERCENTAGE": {
+      "description": "Percentage of balance per trade (for percentage mode)",
+      "value": "5.0"
+    },
+    "MAX_TRADE_AMOUNT": {
+      "description": "Maximum USDC per trade (safety limit)",
+      "value": "100.0"
+    },
+    "MIN_TRADE_AMOUNT": {
+      "description": "Minimum trade amount (skip trades below this)",
+      "value": "1.0"
+    },
+    "SLIPPAGE_TOLERANCE": {
+      "description": "Maximum acceptable slippage (e.g., 0.02 = 2%)",
+      "value": "0.02"
+    },
+    "POLL_INTERVAL": {
+      "description": "Seconds between checking for new trades",
+      "value": "30"
+    },
+    "DRY_RUN": {
+      "description": "Set to true to simulate trades without executing",
+      "value": "false"
+    },
+    "LOG_LEVEL": {
+      "description": "Logging level (DEBUG, INFO, WARNING, ERROR)",
+      "value": "INFO"
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ]
+}

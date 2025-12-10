@@ -1,0 +1,37 @@
+# Polymarket API Client
+py-clob-client>=0.18.0
+
+# HTTP requests
+requests>=2.31.0
+aiohttp>=3.9.0
+
+# WebSocket support
+websockets>=12.0
+
+# Environment management
+python-dotenv>=1.0.0
+
+# Data validation
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Async support
+asyncio-throttle>=1.0.2
+
+# Logging
+structlog>=24.1.0
+
+# Rate limiting
+ratelimit>=2.2.1
+
+# Retry logic
+tenacity>=8.2.0
+
+# Web3 for Polygon interaction
+web3>=6.15.0
+
+# Scheduling (for polling fallback)
+apscheduler>=3.10.4
+
+# Heroku process management
+gunicorn>=21.2.0
